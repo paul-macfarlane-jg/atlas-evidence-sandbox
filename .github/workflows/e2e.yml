@@ -1,0 +1,93 @@
+name: e2e
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+      # Every run: the whole evidence folder as one zip, kept 14 days.
+      - name: Upload evidence (zip)
+        id: zip
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-evidence
+          path: test-results/
+          retention-days: 14
+
+      # Flatten each screenshot to <test-name>.png so it can be uploaded on
+      # its own, unzipped, and opened straight in the browser.
+      - name: Flatten screenshots
+        if: always()
+        run: |
+          mkdir -p evidence
+          for f in test-results/*/test-finished-1.png; do
+            [ -e "$f" ] || continue
+            cp "$f" "evidence/$(basename "$(dirname "$f")").png"
+          done
+          ls evidence
+
+      # upload-artifact takes one file per step when archive is false, so the
+      # sample names its two screenshots. A real setup would loop or use a matrix.
+      - name: Upload screenshot (add item)
+        id: shot_add
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          path: evidence/list-adds-an-item-to-the-list.png
+          archive: false
+          retention-days: 14
+      - name: Upload screenshot (clear completed)
+        id: shot_clear
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          path: evidence/list-clear-completed-removes-only-checked-items.png
+          archive: false
+          retention-days: 14
+
+      - name: Post evidence links on the PR
+        if: always()
+        uses: actions/github-script@v8
+        env:
+          ZIP_URL: ${{ steps.zip.outputs.artifact-url }}
+          ADD_URL: ${{ steps.shot_add.outputs.artifact-url }}
+          CLEAR_URL: ${{ steps.shot_clear.outputs.artifact-url }}
+          OUTCOME: ${{ job.status }}
+        with:
+          script: |
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = [
+              '<!-- e2e-evidence -->',
+              `### e2e evidence (${process.env.OUTCOME}) for ${context.payload.pull_request.head.sha.slice(0, 7)}`,
+              '',
+              '| Test | Screenshot |',
+              '| --- | --- |',
+              `| adds an item to the list | [open](${process.env.ADD_URL}) |`,
+              `| clear completed removes only checked items | [open](${process.env.CLEAR_URL}) |`,
+              '',
+              `All evidence (zip): [download](${process.env.ZIP_URL}) · [CI run](${run}) · kept 14 days`,
+            ].join('\n');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const mine = comments.find((c) => c.body.startsWith('<!-- e2e-evidence -->'));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            await core.summary.addRaw(body).write();
