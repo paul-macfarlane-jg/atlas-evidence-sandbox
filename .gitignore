@@ -1,10 +1,5 @@
 node_modules/
 .claude/worktrees/
 .claude/atlas-state/
-# Test evidence stays committable even where a team rule would ignore it.
-# Both lines are needed: the first re-includes the directory (git will not
-# descend into an ignored one), the second re-includes what is inside it.
-# Neither can help if an ANCESTOR directory is ignored; git cannot
-# re-include anything under an excluded parent.
-!test-results/
-!test-results/**
+# Test evidence stays on the developer's machine; the PR carries a text proof record.
+test-results/
