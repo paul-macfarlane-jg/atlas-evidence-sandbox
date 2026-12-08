@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shopping list</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 3rem auto; color: #1f2933; }
+    h1 { font-size: 1.5rem; }
+    form { display: flex; gap: .5rem; margin-bottom: 1rem; }
+    input[type=text] { flex: 1; padding: .5rem; font-size: 1rem; }
+    button { padding: .5rem 1rem; font-size: 1rem; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; align-items: center; gap: .5rem; padding: .4rem 0; border-bottom: 1px solid #e4e7eb; }
+    li.done span { text-decoration: line-through; color: #9aa5b1; }
+  </style>
+</head>
+<body>
+  <h1>Shopping list</h1>
+  <form id="add">
+    <input type="text" id="item" placeholder="Add an item" aria-label="New item">
+    <button type="submit">Add</button>
+  </form>
+  <ul id="list"></ul>
+  <script>
+    const list = document.getElementById('list');
+    document.getElementById('add').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('item');
+      const text = input.value.trim();
+      if (!text) return;
+      const li = document.createElement('li');
+      li.innerHTML = '<input type="checkbox"><span></span>';
+      li.querySelector('span').textContent = text;
+      li.querySelector('input').addEventListener('change', (ev) => li.classList.toggle('done', ev.target.checked));
+      list.appendChild(li);
+      input.value = '';
+    });
+  </script>
+</body>
+</html>
