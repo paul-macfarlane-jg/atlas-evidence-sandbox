@@ -21,7 +21,7 @@
     <button type="submit">Add</button>
   </form>
   <ul id="list"></ul>
-  <p id="remaining" aria-live="polite">0 items left</p>
+  <p id="remaining" aria-live="polite"></p>
   <script>
     const list = document.getElementById('list');
     const remaining = document.getElementById('remaining');
@@ -37,11 +37,15 @@
       const li = document.createElement('li');
       li.innerHTML = '<input type="checkbox"><span></span>';
       li.querySelector('span').textContent = text;
-      li.querySelector('input').addEventListener('change', (ev) => { li.classList.toggle('done', ev.target.checked); updateRemaining(); });
+      li.querySelector('input').addEventListener('change', (ev) => {
+        li.classList.toggle('done', ev.target.checked);
+        updateRemaining();
+      });
       list.appendChild(li);
       updateRemaining();
       input.value = '';
     });
+    updateRemaining();
   </script>
 </body>
 </html>

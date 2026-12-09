@@ -18,6 +18,10 @@ async function addItem(page, text) {
 test('empty list shows 0 items left', async ({ page }) => {
   await page.goto(page_url);
   await expect(page.locator('#remaining')).toHaveText('0 items left');
+  // Prove the computed count reaches zero, not just the initial render.
+  await addItem(page, 'Milk');
+  await page.locator('#list li input[type=checkbox]').first().check();
+  await expect(page.locator('#remaining')).toHaveText('0 items left');
 });
 
 test('adding an item increases the remaining count by one', async ({ page }) => {
