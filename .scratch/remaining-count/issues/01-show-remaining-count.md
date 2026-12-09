@@ -1,6 +1,7 @@
 # Show how many items are left to buy
 
-Status: ai-review
+Status: human-review
+PR: https://github.com/paul-macfarlane-jg/atlas-evidence-sandbox/pull/5
 Owner: atlas-implement (Claude Code session)
 
 ## Problem
@@ -111,3 +112,4 @@ anything blocking.
 - **Isolation:** a direct checkout. Parallelism was never considered because
   there was only one deliverable.
 - **Database:** none. The environment list is empty, so there are no notices.
+- **PR:** https://github.com/paul-macfarlane-jg/atlas-evidence-sandbox/pull/5 (base `main`). Status moved to `human-review`; a human moves it to `done`.
