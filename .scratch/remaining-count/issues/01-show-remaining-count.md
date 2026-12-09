@@ -1,6 +1,6 @@
 # Show how many items are left to buy
 
-Status: in-progress
+Status: ai-review
 Owner: atlas-implement (Claude Code session)
 
 ## Problem
@@ -59,3 +59,58 @@ A line below the list shows how many items are still unchecked, for example
 
 Human gates: none. The PR path (`gh auth status`) was rechecked before dispatch
 and passed.
+
+### [AI CODE REVIEW] 2026-12-09
+
+The range `7e891dd..f50ff49` was reviewed on two axes by independent reviewer
+agents (Opus), and the orchestrator ruled on each finding. Neither axis found
+anything blocking.
+
+**Technical implementation and spec conformity**
+
+- *Resolved (orchestrator fix, `f50ff49`):* the starting `0 items left` was
+  written in the HTML as well as computed in code (`index.html`). The code now
+  computes it on load, so the wording lives in one place.
+- *Resolved (orchestrator fix, `f50ff49`):* the AC-1 test only checked the text
+  written into the page (`tests/list.spec.js`). It now also adds an item,
+  checks it, and expects `0 items left`.
+- *Open, non-blocking:* no test proves that a blank submit leaves the count
+  unchanged. Blank input was already ignored before this change.
+- *Open, non-blocking:* the step from 0 to 1 is covered only indirectly, by the
+  singular-wording test.
+
+**Coding standards**
+
+- *Resolved (orchestrator fix, `f50ff49`):* the change listener was a crowded
+  one-liner (`index.html`). It is now split across lines.
+- *Open, non-blocking:* the tests check and uncheck items with a CSS selector,
+  not `getByRole('checkbox')` (`tests/list.spec.js`).
+- *Open, non-blocking:* the existing test doesn't use the new `addItem` helper
+  (`tests/list.spec.js`).
+- *Open, non-blocking:* `role="status"` would be more idiomatic than a bare
+  `aria-live` (`index.html`).
+
+### [CLOSEOUT] 2026-12-09
+
+- **Repository delivery:** `atlas-setup-test`, branch `feat/remaining-count`.
+  - D1 (counter and tests): Sonnet worker, commit `b9c2844`, accepted.
+  - Orchestrator review fixes: commit `f50ff49`.
+- **Verified run command:** `npm run test:e2e`. 6 passed, 0 failed, exit 0, at
+  `f50ff49`, in local Chromium (Playwright 1.63.0, `file://` `index.html`).
+  Screenshots are in `test-results/<test-name>/`, which is gitignored and not
+  committed.
+- **Verdicts:**
+  - AC-1 to AC-5: PASS.
+  - DoD-1: PASS.
+  - DoD-2: PASS (proof table in the PR description).
+- **Deviations:**
+  1. The PR targets `setup-test`, not the configured base `main`. Main doesn't
+     have the Atlas setup or this tracker yet (pending PR #4), so this PR stacks
+     on it.
+  2. No CI workflow exists, so the ci-artifact proof table has no CI run link.
+  3. The tracker's "ready to implement" rule asks for an approved plan, and none
+     existed. The contract was complete, so `/atlas-implement` derived the
+     execution plan from it.
+- **Isolation:** a direct checkout. Parallelism was never considered because
+  there was only one deliverable.
+- **Database:** none. The environment list is empty, so there are no notices.
