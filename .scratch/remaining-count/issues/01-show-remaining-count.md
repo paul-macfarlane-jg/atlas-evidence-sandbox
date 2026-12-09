@@ -104,11 +104,8 @@ anything blocking.
   - DoD-1: PASS.
   - DoD-2: PASS (proof table in the PR description).
 - **Deviations:**
-  1. The PR targets `setup-test`, not the configured base `main`. Main doesn't
-     have the Atlas setup or this tracker yet (pending PR #4), so this PR stacks
-     on it.
-  2. No CI workflow exists, so the ci-artifact proof table has no CI run link.
-  3. The tracker's "ready to implement" rule asks for an approved plan, and none
+  1. No CI workflow exists, so the ci-artifact proof table has no CI run link.
+  2. The tracker's "ready to implement" rule asks for an approved plan, and none
      existed. The contract was complete, so `/atlas-implement` derived the
      execution plan from it.
 - **Isolation:** a direct checkout. Parallelism was never considered because
