@@ -1,0 +1,79 @@
+{
+  "atlas_version": "0.1.0",
+  "cloud_tools": [],
+  "customized_files": {},
+  "guardrails_mode": "off",
+  "guardrails_off_authorization": null,
+  "hook_activation": {
+    "decision": "standard",
+    "hook_managers": [],
+    "preexisting_hooks_path": ""
+  },
+  "human_only_state_ids": [],
+  "human_only_states": [
+    "done"
+  ],
+  "managed_files": {
+    ".atlas/hosts.json": "2d274c9ed29ab81350e63628d199cd117219dd8850791374b726878d171126b2"
+  },
+  "managed_sections": {
+    ".gitattributes": "gitattributes",
+    ".gitignore": "gitignore",
+    "CLAUDE.md": "guidance",
+    "README.md": "readme",
+    "docs/agents/issue-tracker.md": "tracker",
+    "docs/agents/planning.md": "planning",
+    "docs/agents/testing.md": "testing",
+    "docs/agents/tooling.md": "tooling",
+    "docs/atlas-operators-guide.md": "operators-guide"
+  },
+  "mattpocock_skills_marketplace": "claude-plugins-official",
+  "mattpocock_skills_tested": "1.2.0",
+  "repositories": [
+    {
+      "database": {
+        "entry_points": {
+          "dev_server": {
+            "check": "none",
+            "present": false
+          },
+          "migrations": {
+            "check": "none",
+            "present": false
+          },
+          "tests": {
+            "check": "none",
+            "present": true
+          }
+        },
+        "fresh_copy": {
+          "kind": "none",
+          "reason": "The app has no database."
+        }
+      },
+      "id": "atlas-setup-test",
+      "path": ".",
+      "protected_branches": [
+        "main"
+      ]
+    }
+  ],
+  "section_provenance": {
+    ".gitattributes": "611d415a0ec0e1e7f9515114f497cb33ee5e09d2e451fd8041702ca0ad3c84c5",
+    ".gitignore": "4583d68fa6e06672e6152c3a94f1616380412a4dc0673aef51f7d16dffd8590b",
+    "CLAUDE.md": "669aa4f9cc65e422246de127eb7b3ca245a13d7afafecef1ac4ba3d7d748fc75",
+    "README.md": "825f176fb86a5ec73077dbedfffa8a91cd728dc7cdf3f7d7c51055e981da0f48",
+    "docs/agents/issue-tracker.md": "7aa9e63e6bc3223450a0a62f5d13b52e36953172b099bf114636729b0ac6b93c",
+    "docs/agents/planning.md": "31d62a112f81a708bbfed2be8ce68d83d713976677d1034f5d05fb34b2524440",
+    "docs/agents/testing.md": "f041f8dada60f129bb2e5300729b98ba5aaf16e40aa5f102ac9bd843f79fac07",
+    "docs/agents/tooling.md": "5a7a8f2e6d23ba821dc2c91f604fe06feea089856f907a427882a96649c5bf8c",
+    "docs/atlas-operators-guide.md": "b15f203abfb3384472cf7f41db770a8fb0203dfc0ecf896c05aa09a68e562268"
+  },
+  "settings_provenance": {
+    "hooks": {},
+    "permissions": {
+      "ask": [],
+      "deny": []
+    }
+  }
+}

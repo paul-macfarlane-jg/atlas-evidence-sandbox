@@ -1,1 +1,8 @@
 node_modules/
+
+# atlas-v3:gitignore:start
+.claude/worktrees/
+.claude/atlas-state/
+# Test evidence stays out of git; the PR carries a text proof record.
+test-results/
+# atlas-v3:gitignore:end
