@@ -105,7 +105,12 @@ anything blocking.
   - DoD-1: PASS.
   - DoD-2: PASS (proof table in the PR description).
 - **Deviations:**
-  1. No CI workflow exists, so the ci-artifact proof table has no CI run link.
+  1. Scope addition, at the requester's direction: `.github/workflows/e2e.yml`
+     (adapted from `example/option-4-ci`) is added so the ci-artifact mode
+     works. CI run
+     https://github.com/paul-macfarlane-jg/atlas-evidence-sandbox/actions/runs/48198772049
+     passed at `1c0cb52`: all 6 tests passed and all screenshots were
+     uploaded.
   2. The tracker's "ready to implement" rule asks for an approved plan, and none
      existed. The contract was complete, so `/atlas-implement` derived the
      execution plan from it.
